@@ -245,91 +245,6 @@
   left: 69%;
   top: 35%;
 }
-.preview {
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: min(320px, 82%);
-  margin: auto;
-}
-.preview-bar,
-.preview-panel {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  box-shadow: 0 0 0 0.5px #183b5b40, 0 2px 5px #15336018,
-    0 10px 24px -6px #10274942;
-}
-/* Keep the blur behind the original pixels so text and avatars stay sharp. */
-.preview-panel::before,
-.preview-bar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(130deg, #ffffffdb, #f2f6ff85 46%, #ffffffae);
-  -webkit-backdrop-filter: blur(11px);
-  backdrop-filter: blur(11px);
-}
-.preview-bar {
-  display: grid;
-  place-items: center;
-  max-width: 210px;
-  height: 30px;
-  margin-bottom: 7px;
-  border-radius: 18px;
-}
-.preview-bar::before {
-  background: url("/icons/menu-status.svg") 14px center / 60px auto no-repeat,
-    linear-gradient(#ffffffb8, #ffffff80);
-  box-shadow: inset 0 1px 1px white, inset 0 -1px 1px #ffffffaa;
-  border-radius: inherit;
-}
-.preview-bar img {
-  position: relative;
-  box-sizing: content-box;
-  background: #162e4a22;
-  padding: 2px 9px;
-  border-radius: 16px;
-  box-shadow: inset 0 1px 2px #192a451a, 0 1px 0 #ffffffa8;
-}
-/* Clock from the same menu bar as the screenshot. */
-.preview-bar::after {
-  content: "";
-  position: absolute;
-  right: 10px;
-  width: 65px;
-  height: 24px;
-  background: url("/app@2x.jpg") -689px 0 / 784px auto no-repeat;
-  filter: grayscale(1) brightness(1.2);
-  mix-blend-mode: multiply;
-}
-.preview-panel {
-  aspect-ratio: 320 / 350;
-  /* Scale the 23px radius with the screenshot. The row is inset 6px with a 17px radius. */
-  border-radius: calc(23 / 320 * 100%) / calc(23 / 350 * 100%);
-  box-shadow: 0 0 0 0.5px #162f5154, 0 4px 10px -3px #132d5340,
-    0 18px 38px -10px #122b5659;
-}
-.preview-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(154deg, #ffffff4a, transparent 13% 82%, #ffffff35);
-  box-shadow: inset 0 0 0 1px #ffffff9c, inset 1px 1.5px 1px #fffffff0,
-    inset -1px -2px 2px #ffffff82, inset 0 -5px 9px -4px #15356830;
-}
-.preview-panel > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-}
-.preview-content {
-  /* Flatten the baked-in hover into white before multiplying over the rounded highlight. */
-  filter: contrast(1.2) brightness(1.015);
-  mix-blend-mode: multiply;
-}
 .community,
 .features {
   width: min(1060px, 88%);
@@ -462,9 +377,6 @@
   }
   .world {
     margin-top: 30px;
-  }
-  .preview {
-    width: clamp(256px, 64vh - 140px, 320px);
   }
   .sky {
     width: min(100%, max(850px, 160vh));

@@ -1,5 +1,6 @@
 import type { MetaFunction } from "@remix-run/node";
 import { useState } from "react";
+import { ClockPreview } from "~/clock-preview";
 import { Menu, Footer } from "~/navigation";
 import "~/landing.css";
 
@@ -126,61 +127,6 @@ function Sky() {
   );
 }
 
-function ClockPreview() {
-  const inset = 6;
-  const rowHeight = 60;
-  const rows = [35, 92, 149, 206, 263].map((sourceY, index) => ({
-    sourceY,
-    center: inset + (index + 0.5) * rowHeight,
-  }));
-
-  return (
-    <div className="preview-panel" role="img" aria-label="Screenshot of There app with a few entries">
-      {/* Keep the glass, highlight and photo backings on the same grid. */}
-      <svg viewBox="0 0 320 350" fill="white" aria-hidden="true">
-        <rect x={inset} y={inset} width="308" height={rowHeight} rx="17" opacity=".4" />
-        {rows.map(({ center }) => (
-          <g key={center}>
-            <circle cx="36" cy={center} r="22" />
-            <circle cx="54" cy={center + 11} r="8" />
-          </g>
-        ))}
-        <rect x={inset} y="314" width="44" height="30" rx="15" opacity=".65" />
-        <circle cx="299" cy="329" r="15" opacity=".55" />
-      </svg>
-      {/* Reuse the native screenshot at its original scale, moving only the crops. */}
-      <svg className="preview-content" viewBox="0 0 320 350" aria-hidden="true">
-        <defs>
-          <image
-            id="clock-list"
-            href="/app@2x.jpg"
-            x="-229"
-            y="-26"
-            width="784"
-            height="522"
-          />
-          {/* Exclude the pointer that straddles the first two rows. */}
-          <clipPath id="clock-row">
-            <rect x="10" y="-24" width="56" height="48" />
-            <rect x="66" y="-17" width="244" height="34" />
-          </clipPath>
-        </defs>
-        {rows.map(({ center, sourceY }) => (
-          <g key={center} transform={`translate(0 ${center})`} clipPath="url(#clock-row)">
-            <use href="#clock-list" y={-sourceY} />
-          </g>
-        ))}
-        <svg x={inset} y="314" width="44" height="30" viewBox="6 313 44 30">
-          <use href="#clock-list" />
-        </svg>
-        <svg x="284" y="314" width="30" height="30" viewBox="281 313 30 30">
-          <use href="#clock-list" />
-        </svg>
-      </svg>
-    </div>
-  );
-}
-
 const companies = [
   "Apple",
   "Shopify",
@@ -235,12 +181,7 @@ export default function Index() {
             <img className="earth" src="/sky/globe.webp" alt="" />
             <img className="west" src="/sky/cloud1.webp" alt="" />
             <img className="east" src="/sky/cloud0.webp" alt="" />
-            <div className="preview">
-              <div className="preview-bar" aria-hidden="true">
-                <img src="/icons/there-menu.png" width="20" height="20" alt="" />
-              </div>
-              <ClockPreview />
-            </div>
+            <ClockPreview />
           </div>
         </div>
         <section className="community">
