@@ -30,14 +30,14 @@ function Install() {
           >
             <span style={{ marginRight: 8 }}>𝕏</span> Tweet There 🫡
           </a>
-          <a href="https://assets-cdn.there.pm/there/There.zip" download>
+          <a href="https://github.com/dena-sohrabi/There/releases/latest/download/There.zip" download>
             Download
           </a>{" "}
           is starting!
         </p>
       ) : (
         <a
-          href="https://assets-cdn.there.pm/there/There.zip"
+          href="https://github.com/dena-sohrabi/There/releases/latest/download/There.zip"
           download
           target="_self"
           className="download"
