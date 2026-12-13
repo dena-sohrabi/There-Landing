@@ -185,6 +185,18 @@ export default function Index() {
                 <img src="/icons/there-menu.png" width="20" height="20" alt="" />
               </div>
               <div className="preview-panel">
+                {/* Match the screenshot crop so glass never tints the photos. */}
+                <svg viewBox="0 0 320 350" fill="white" aria-hidden="true">
+                  <rect x="6" y="6" width="308" height="57" rx="17" opacity=".4" />
+                  {[35, 92, 149, 206, 263].map((y) => (
+                    <g key={y}>
+                      <circle cx="36" cy={y} r="22" />
+                      <circle cx="54" cy={y + 11} r="8" />
+                    </g>
+                  ))}
+                  <rect x="7" y="313" width="42" height="29" rx="14" opacity=".65" />
+                  <circle cx="296" cy="328" r="14" opacity=".55" />
+                </svg>
                 <img
                   src="/app@2x.jpg"
                   width="784"
