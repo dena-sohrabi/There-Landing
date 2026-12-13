@@ -105,10 +105,10 @@
   width: min(100%, 1500px);
   transform: translateX(-50%);
   pointer-events: none;
-  z-index: 1;
+  z-index: -1;
 }
 .sky img,
-.sky button,
+.sky div,
 .world > img,
 .sky i {
   position: absolute;
@@ -134,14 +134,10 @@
 .day,
 .night {
   aspect-ratio: 1;
-  pointer-events: auto;
-  border-radius: 50%;
-  transition: scale 0.25s;
 }
 .sky .sun,
 .sky .moon {
   width: 100%;
-  inset: 0;
   animation: float 7s ease-in-out infinite;
 }
 .sky .moon {
@@ -229,17 +225,14 @@
 }
 .world > img {
   pointer-events: none;
+  z-index: -1;
 }
 .world .earth {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
   width: min(76vw, 980px);
   max-width: none;
   left: 50%;
-  translate: -50% 0;
+  transform: translateX(-50%);
   top: -4px;
-  transition: rotate 0.85s ease-in-out;
 }
 .west {
   width: min(31vw, 460px);
@@ -251,36 +244,34 @@
   left: 69%;
   top: 35%;
 }
-.hero::before,
-.hero::after {
+/* Frame the menu bar and popover from the original 784 × 522 screenshot. */
+.preview {
+  pointer-events: none;
+  position: relative;
+  margin: auto;
+  width: min(320px, 78%);
+  aspect-ratio: 320 / 375;
+  filter: drop-shadow(0 16px 23px #142d5d30) drop-shadow(0 2px 5px #142d5d33);
+}
+.preview img {
+  position: absolute;
+  width: 245%;
+  max-width: none;
+  left: -71.25%;
+  filter: grayscale(0.1) brightness(1.025);
+  clip-path: inset(5% 30.1% 28.2% 29.1% round 10px);
+}
+.preview::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-.hero::before {
-  background: linear-gradient(#fff7db, #ffeddb 60%, #9bd5ff);
-}
-.hero::after {
-  background: linear-gradient(#e6e4ff, #becafa 55%, #6f7cb8);
-}
-.hero[data-sky="day"]::before,
-.hero[data-sky="night"]::after {
-  opacity: 1;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .sky button:hover {
-    scale: 1.07;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero::before,
-  .hero::after,
-  .world .earth {
-    transition: none;
-  }
+  width: min(94vw, 580px);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 95%;
+  aspect-ratio: 580 / 24;
+  border-radius: 8px;
+  background: url("/app@2x.jpg") right top / 135.17% auto no-repeat;
+  filter: grayscale(1) brightness(1.08);
 }
 .community,
 .features {
