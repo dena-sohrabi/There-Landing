@@ -244,34 +244,75 @@
   left: 69%;
   top: 35%;
 }
-/* Frame the menu bar and popover from the original 784 × 522 screenshot. */
 .preview {
   pointer-events: none;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(320px, 82%);
   margin: auto;
-  width: min(320px, 78%);
-  aspect-ratio: 320 / 375;
-  filter: drop-shadow(0 16px 23px #142d5d30) drop-shadow(0 2px 5px #142d5d33);
 }
-.preview img {
+.preview-bar,
+.preview-panel {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #15274218, 0 2px 6px #142d5d1a, 0 16px 36px #142d5d26;
+}
+.preview-panel::before,
+.preview-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 80%);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.preview-bar {
+  display: grid;
+  place-items: center;
+  width: min(94vw, 420px);
+  height: 28px;
+  margin-bottom: 6px;
+  border-radius: 9px;
+}
+.preview-bar img {
+  position: relative;
+  box-sizing: content-box;
+  background: #14264624;
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+/* Keep just Control Center and the clock from the original menu bar. */
+.preview-bar::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  width: 148px;
+  height: 24px;
+  background: url("/app@2x.jpg") -606px 0 / 784px auto no-repeat;
+  filter: grayscale(1) brightness(1.2);
+  mix-blend-mode: multiply;
+}
+@media (max-width: 390px) {
+  .preview-bar::after {
+    width: 113px;
+    background-position-x: -640px;
+  }
+}
+/* Crop to the native 320 × 350 popover and let the sky tint its light surface. */
+.preview-panel {
+  width: 100%;
+  aspect-ratio: 320 / 350;
+  border-radius: 12px;
+}
+.preview-panel img {
   position: absolute;
   width: 245%;
   max-width: none;
-  left: -71.25%;
-  filter: grayscale(0.1) brightness(1.025);
-  clip-path: inset(5% 30.1% 28.2% 29.1% round 10px);
-}
-.preview::before {
-  content: "";
-  position: absolute;
-  width: min(94vw, 580px);
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 95%;
-  aspect-ratio: 580 / 24;
-  border-radius: 8px;
-  background: url("/app@2x.jpg") right top / 135.17% auto no-repeat;
-  filter: grayscale(1) brightness(1.08);
+  left: -71.5625%;
+  top: -7.43%;
+  filter: brightness(1.035);
+  mix-blend-mode: multiply;
 }
 .community,
 .features {

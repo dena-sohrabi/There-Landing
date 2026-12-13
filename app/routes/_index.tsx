@@ -181,12 +181,17 @@ export default function Index() {
             <img className="west" src="/sky/cloud1.webp" alt="" />
             <img className="east" src="/sky/cloud0.webp" alt="" />
             <div className="preview">
-              <img
-                src="/app@2x.jpg"
-                width="784"
-                height="522"
-                alt="Screenshot of There app with a few entries"
-              />
+              <div className="preview-bar" aria-hidden="true">
+                <img src="/icons/there-menu.png" width="20" height="20" alt="" />
+              </div>
+              <div className="preview-panel">
+                <img
+                  src="/app@2x.jpg"
+                  width="784"
+                  height="522"
+                  alt="Screenshot of There app with a few entries"
+                />
+              </div>
             </div>
           </div>
         </div>
