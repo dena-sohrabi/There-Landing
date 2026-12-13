@@ -27,8 +27,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="twitter:image" content="https://there.pm/twitter-og.jpg" />
         <meta name="og:image" content="https://there.pm/twitter-og.jpg" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@400&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          href="/fonts/AlloVariableFriendly.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
         <Meta />
         <Links />

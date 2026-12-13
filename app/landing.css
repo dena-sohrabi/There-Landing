@@ -1,12 +1,6 @@
-@font-face {
-  font-family: RMNeue;
-  src: url("/fonts/RMNeue-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
 .home {
-  font: 400 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-    sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
   color: #142646;
 }
 .hero {
@@ -27,14 +21,13 @@
   margin: 36px auto 0;
 }
 .intro h1 {
-  font: 700 clamp(44px, 4.7vw, 71px) / 1.05 RMNeue, "Helvetica Neue", sans-serif;
-  letter-spacing: -0.043em;
+  font-size: clamp(44px, 4.6vw, 71px);
+  line-height: 1.05;
   color: #112344;
 }
 .intro em {
-  font: italic 1.13em/0.8 Georgia, "Times New Roman", serif;
+  font-style: italic;
   color: #087ff6;
-  letter-spacing: -0.065em;
 }
 .install {
   margin-top: 38px;
@@ -50,8 +43,6 @@
   box-shadow: inset 0 1px 2px #ffffff73, inset 0 0 0 1px #006fe960,
     0 3px 6px #006de826, 0 10px 26px #006eff20;
   font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
   color: white;
   transition: transform 0.2s, filter 0.2s;
 }
@@ -114,10 +105,10 @@
   width: min(100%, 1500px);
   transform: translateX(-50%);
   pointer-events: none;
-  z-index: -1;
+  z-index: 1;
 }
 .sky img,
-.sky div,
+.sky button,
 .world > img,
 .sky i {
   position: absolute;
@@ -143,10 +134,14 @@
 .day,
 .night {
   aspect-ratio: 1;
+  pointer-events: auto;
+  border-radius: 50%;
+  transition: scale 0.25s;
 }
 .sky .sun,
 .sky .moon {
   width: 100%;
+  inset: 0;
   animation: float 7s ease-in-out infinite;
 }
 .sky .moon {
@@ -234,15 +229,17 @@
 }
 .world > img {
   pointer-events: none;
-  z-index: -1;
 }
 .world .earth {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
   width: min(76vw, 980px);
   max-width: none;
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
   top: -4px;
-  transition: transform 1.6s ease-in-out;
+  transition: rotate 0.85s ease-in-out;
 }
 .west {
   width: min(31vw, 460px);
@@ -254,37 +251,35 @@
   left: 69%;
   top: 35%;
 }
-/* Frame the menu bar and popover from the original 784 × 522 screenshot. */
-.preview {
-  position: relative;
-  margin: auto;
-  width: min(320px, 78%);
-  aspect-ratio: 320 / 375;
-  filter: drop-shadow(0 16px 23px #142d5d30) drop-shadow(0 2px 5px #142d5d33);
-}
-.preview img {
-  position: absolute;
-  width: 245%;
-  max-width: none;
-  left: -71.25%;
-  filter: grayscale(0.1) brightness(1.025);
-  clip-path: inset(5% 30.1% 28.2% 29.1% round 10px);
-}
-.preview::before {
+.hero::before,
+.hero::after {
   content: "";
   position: absolute;
-  width: min(94vw, 580px);
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 95%;
-  aspect-ratio: 580 / 24;
-  border-radius: 8px;
-  background: url("/app@2x.jpg") right top / 135.17% auto no-repeat;
-  filter: grayscale(1) brightness(1.08);
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.hero::before {
+  background: linear-gradient(#fff7db, #ffeddb 60%, #9bd5ff);
+}
+.hero::after {
+  background: linear-gradient(#e6e4ff, #becafa 55%, #6f7cb8);
+}
+.hero[data-sky="day"]::before,
+.hero[data-sky="night"]::after {
+  opacity: 1;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .world:hover .earth {
-    transform: translateX(-50%) rotate(8deg);
+  .sky button:hover {
+    scale: 1.07;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after,
+  .world .earth {
+    transition: none;
   }
 }
 .community,
@@ -299,7 +294,6 @@
 }
 .community strong {
   color: #162746;
-  font-weight: 600;
 }
 .community div {
   display: flex;
@@ -313,8 +307,13 @@
   height: 30px;
   max-width: 114px;
   object-fit: contain;
-  filter: grayscale(1);
+  filter: grayscale(95%) contrast(1.1);
   opacity: 0.6;
+  transition: opacity 120ms, filter 120ms;
+}
+.community img:hover {
+  filter: grayscale(0%) contrast(1);
+  opacity: 1;
 }
 .community img[alt="Zoom logo"] {
   transform: scale(2.25);
@@ -322,18 +321,23 @@
 }
 .features {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 42px;
-  padding: 42px 0 96px;
+  max-width: 900px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding-bottom: 80px;
+}
+.features article {
+  padding: 26px 30px;
+  border-radius: 24px;
+  background: #fafafa;
 }
 .features span {
-  font-size: 38px;
+  font-size: 34px;
+  line-height: 1.2;
 }
 .features h2 {
   font-size: 20px;
-  letter-spacing: -0.035em;
-  font-weight: 650;
-  margin: 18px 0 6px;
+  margin: 10px 0 5px;
 }
 .features p {
   font-size: 16px;
@@ -343,16 +347,14 @@
   .sky img {
     animation: none;
   }
-  .download {
+  .download,
+  .community img {
     transition: none;
   }
 }
 @media (max-width: 1060px) {
   .intro {
     margin-top: 20px;
-  }
-  .features {
-    grid-template-columns: 1fr 1fr;
   }
   .sky {
     top: 36px;
@@ -429,7 +431,7 @@
     margin-top: min(37vw, 168px);
   }
   .intro h1 {
-    font-size: min(9.05vw, 52px);
+    font-size: min(8.9vw, 52px);
     line-height: 1.06;
   }
   .download {
@@ -471,16 +473,18 @@
   }
   .features {
     grid-template-columns: 1fr;
-    padding: 16px 0 56px;
-    gap: 32px;
+    padding-bottom: 56px;
+    gap: 14px;
   }
   .features article {
     display: grid;
-    grid-template-columns: 54px auto;
-    column-gap: 16px;
+    grid-template-columns: 38px auto;
+    column-gap: 14px;
+    padding: 22px;
   }
   .features span {
     grid-row: span 2;
+    font-size: 30px;
   }
   .features h2 {
     margin-top: 0;

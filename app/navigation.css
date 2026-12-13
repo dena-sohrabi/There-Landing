@@ -4,8 +4,8 @@
   display: flex;
   align-items: center;
   margin: auto;
-  font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-    sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
   color: #192a45;
   gap: 24px;
   width: min(86%, 1140px);

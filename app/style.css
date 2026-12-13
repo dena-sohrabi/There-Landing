@@ -1,6 +1,21 @@
-/* Anti-aliasing */
-/* RM Neue looks better like this */
+@font-face {
+  font-family: Allo;
+  src: url("/fonts/AlloVariableFriendly.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Allo;
+  src: url("/fonts/Allo-MediumOblique.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
 html {
+  font-family: Allo, system-ui, sans-serif;
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -24,6 +39,12 @@ body {
   height: 100%;
   padding: 0;
   margin: 0;
+}
+
+strong,
+b,
+code {
+  font: inherit;
 }
 
 /* Selection color */

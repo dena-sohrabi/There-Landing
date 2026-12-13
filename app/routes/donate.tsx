@@ -5,8 +5,6 @@ import { Footer, Menu } from "~/navigation";
 
 const styles = stylex.create({
   container2: {
-    fontFamily:
-      '"SF Pro Text", "SF Pro Icons", "Helvetica Neue", "Helvetica", "Arial", sans-serif',
     maxWidth: "1000px",
     margin: "0 auto",
     display: "flex",
@@ -15,8 +13,6 @@ const styles = stylex.create({
     flexDirection: "column",
   },
   container: {
-    fontFamily:
-      '"SF Pro Text", "SF Pro Icons", "Helvetica Neue", "Helvetica", "Arial", sans-serif',
     maxWidth: "785px",
     margin: "0 auto",
     padding: "20px",
@@ -66,14 +62,12 @@ const styles = stylex.create({
       "@media (max-width: 768px)": "32px",
     },
     lineHeight: 1.1,
-    fontWeight: "600",
     color: "#1d1d1f",
     maxWidth: "600px",
     marginBottom: 14,
   },
   subheading: {
     fontSize: "18px",
-    fontWeight: "400",
     color: "#666",
   },
   donationOptions: {
@@ -83,7 +77,6 @@ const styles = stylex.create({
   },
   donationMethodsTitle: {
     fontSize: "24px",
-    fontWeight: "600",
     marginBottom: "20px",
     color: "#333",
   },
@@ -103,7 +96,6 @@ const styles = stylex.create({
     alignItems: "center",
     color: "#0070f3",
     textDecoration: "none",
-    fontWeight: "500",
     transition: "color 0.2s ease",
     ":hover": {
       color: "#0366d6",
@@ -113,9 +105,7 @@ const styles = stylex.create({
     backgroundColor: "#F2F9FF",
     padding: "4px 8px",
     borderRadius: "4px",
-    fontFamily: "monospace",
     fontSize: "14px",
-    fontWeight: "500",
     cursor: "pointer",
     display: "flex",
     alignItems: "center",
@@ -129,13 +119,10 @@ const styles = stylex.create({
   },
   coinTitle: {
     fontSize: "18px",
-    fontFamily: "monospace",
-    fontWeight: "bold",
     marginRight: 10,
   },
   copiedMessage: {
     fontSize: "16px",
-    fontWeight: "bold",
     marginLeft: 10,
   },
   brewing: {
@@ -153,7 +140,6 @@ const styles = stylex.create({
   },
   underDownload: {
     fontSize: 14,
-    fontFamily: '"Reddit Mono", monospace',
     color: "#888",
     marginTop: 8,
     marginBottom: 8,
