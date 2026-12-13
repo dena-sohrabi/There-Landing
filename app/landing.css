@@ -306,7 +306,8 @@
 }
 .preview-panel {
   aspect-ratio: 320 / 350;
-  border-radius: 23px;
+  /* Scale the 23px radius with the screenshot. The row is inset 6px with a 17px radius. */
+  border-radius: calc(23 / 320 * 100%) / calc(23 / 350 * 100%);
   box-shadow: 0 0 0 0.5px #162f5154, 0 4px 10px -3px #132d5340,
     0 18px 38px -10px #122b5659;
 }
@@ -331,7 +332,8 @@
   max-width: none;
   left: -71.5625%;
   top: -7.43%;
-  filter: contrast(1.095) brightness(0.992);
+  /* Flatten the baked-in hover into white before multiplying over the rounded highlight. */
+  filter: contrast(1.2) brightness(1.015);
   mix-blend-mode: multiply;
 }
 .community,
