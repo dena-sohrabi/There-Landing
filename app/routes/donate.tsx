@@ -1,7 +1,7 @@
 import type { MetaFunction } from "@remix-run/node";
 import * as stylex from "@stylexjs/stylex";
 import { useState } from "react";
-import { Footer, Menu } from "./_index";
+import { Footer, Menu } from "~/navigation";
 
 const styles = stylex.create({
   container2: {
@@ -139,6 +139,8 @@ const styles = stylex.create({
     marginLeft: 10,
   },
   brewing: {
+    overflowWrap: "anywhere",
+    minWidth: 0,
     color: "#333",
     backgroundColor: "#f0f0f0",
     borderRadius: 8,
@@ -158,6 +160,7 @@ const styles = stylex.create({
     display: "flex",
   },
   copyBtn: {
+    flexShrink: 0,
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
@@ -197,7 +200,7 @@ export default function Donate() {
         <header {...stylex.props(styles.header)}>
           <h1 {...stylex.props(styles.heading)}>Support There!</h1>
           <p {...stylex.props(styles.subheading)}>
-            I'm Dena, the co-creator of There alongside Mo. We built There in
+            I&apos;m Dena, the co-creator of There alongside Mo. We built There in
             our free time and have never charged for it since the first version
             was released six years ago. Currently, more than 17,000 people have
             used the app, which we never imagined! If you find the app useful,

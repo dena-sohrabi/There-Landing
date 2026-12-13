@@ -1,0 +1,67 @@
+.site-nav,
+.site-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: auto;
+  font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    sans-serif;
+  color: #192a45;
+  gap: 24px;
+  width: min(86%, 1140px);
+}
+.site-nav {
+  z-index: 2;
+  padding: 36px 0;
+}
+.site-nav a:first-child,
+.site-footer p {
+  margin-right: auto;
+}
+.site-nav .git-logo {
+  width: 22px;
+}
+.socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+.site-nav a:hover {
+  opacity: 0.68;
+}
+.site-footer {
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 34px 0 48px;
+  color: #506178;
+  font-size: 14px;
+  border-top: 1px solid #e1e9f1;
+}
+.site-footer a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 970px) {
+  .site-footer p {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 600px) {
+  .site-nav,
+  .site-footer {
+    width: 90%;
+    gap: 15px;
+    font-size: 13px;
+  }
+  .site-nav {
+    padding: 20px 0;
+  }
+  .site-nav a:first-child img {
+    width: 82px;
+  }
+  .socials {
+    gap: 12px;
+  }
+}

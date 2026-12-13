@@ -1,285 +1,7 @@
 import type { MetaFunction } from "@remix-run/node";
-import * as stylex from "@stylexjs/stylex";
 import { useState } from "react";
-
-const styles = stylex.create({
-  container2: {
-    fontFamily:
-      '"SF Pro Text", "SF Pro Icons", "Helvetica Neue", "Helvetica", "Arial", sans-serif',
-    maxWidth: "1000px",
-    margin: "0 auto",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexDirection: "column",
-  },
-  container: {
-    fontFamily:
-      '"SF Pro Text", "SF Pro Icons", "Helvetica Neue", "Helvetica", "Arial", sans-serif',
-    maxWidth: "900px",
-    margin: "0 auto",
-    padding: "20px",
-    color: "#1d1d1f",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexDirection: "column",
-  },
-  header: {
-    textAlign: "center",
-    // marginBottom: "60px",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-  },
-
-  underDownload: {
-    fontSize: 14,
-    fontFamily: '"Reddit Mono", monospace',
-    color: "#888",
-    marginTop: 8,
-    marginBottom: 8,
-    display: "flex",
-  },
-  // downloading...
-  underDownload2: {
-    fontSize: 16,
-    color: "#333",
-    marginTop: 8,
-    marginBottom: 8,
-  },
-  brewing: {
-    color: "#333",
-    backgroundColor: "#f0f0f0",
-    borderRadius: 8,
-    paddingTop: 6,
-    paddingBottom: 6,
-    marginTop: 2,
-    marginBottom: 2,
-    paddingLeft: 20,
-    paddingRight: 12,
-  },
-  linkButton: {
-    color: { default: "#888", ":hover": "#333" },
-    textDecoration: "none",
-    marginLeft: 10,
-  },
-
-  copyBtn: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginLeft: 10,
-
-    width: 22,
-  },
-  button: {
-    height: 42,
-    lineHeight: "42px",
-    background: {
-      default: "#0070f3",
-      ":hover": "#0366d6",
-    },
-    transition: "background 0.15s ease-out",
-    color: "white",
-    marginBottom: 12,
-    marginTop: 4,
-    fontSize: "16px",
-    fontWeight: "bold",
-    width: 240,
-    borderRadius: "10px",
-    padding: "0 24px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  tweet: {
-    height: 42,
-    lineHeight: "42px",
-    background: {
-      default: "#1a1a1a",
-      ":hover": "#000",
-    },
-    transition: "background 0.15s ease-out",
-    color: "white",
-    marginBottom: 12,
-    width: 240,
-    marginTop: 4,
-    fontSize: "16px",
-    fontWeight: "bold",
-    // width: 240,
-    borderRadius: "10px",
-    padding: "0 24px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  menu: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    width: "75%",
-    marginTop: 30,
-    marginBottom: 30,
-  },
-  menuItem: {
-    fontSize: {
-      default: "16px",
-      "@media (max-width: 768px)": "14px",
-    },
-    color: {
-      default: "#666",
-      ":hover": "#333",
-    },
-  },
-  menuLogoItem: {
-    width: 22,
-    height: 22,
-    opacity: {
-      default: 0.8,
-      ":hover": 1,
-    },
-  },
-  heading: {
-    fontSize: {
-      default: "36px",
-      "@media (max-width: 768px)": "32px",
-    },
-    lineHeight: 1.1,
-    fontWeight: "600",
-    color: "#1d1d1f",
-
-    maxWidth: "600px",
-    marginBottom: 20,
-  },
-
-  productHunt: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    marginBottom: "57px",
-  },
-  productHuntText: {
-    fontSize: "16px",
-    lineHeight: 1.381,
-    fontWeight: "400",
-    color: "#1d1d1f",
-    marginBottom: "16px",
-    textAlign: "center",
-  },
-
-  trustedSection: {
-    textAlign: "center",
-    marginTop: "32px",
-  },
-  trustedText: {
-    fontSize: "18px",
-    lineHeight: 1.381,
-    fontWeight: "400",
-    color: "#1d1d1f",
-  },
-  svgContainer: {
-    display: "flex",
-    justifyContent: "center",
-    flexWrap: "wrap",
-    gap: "30px",
-  },
-  companyLogo: {
-    height: "30px",
-    width: "auto",
-    opacity: 0.8,
-  },
-  cardsSection: {
-    marginTop: "70px",
-    display: "grid",
-    gridTemplateColumns: {
-      default: "repeat(2, 1fr)",
-      "@media (max-width: 400px)": "1fr",
-    },
-    gap: "16px",
-    marginBottom: "100px",
-  },
-  card: {
-    backgroundColor: "#FAFAFA",
-    borderRadius: "8px",
-    padding: "18px 22px",
-  },
-  cardIcon: {
-    fontSize: "30px",
-  },
-  cardTitle: {
-    fontSize: "19px",
-    fontWeight: "bold",
-    marginBottom: "6px",
-  },
-  cardDescription: {
-    fontSize: "16px",
-    fontWeight: "400",
-    color: "#555",
-  },
-  footer: {
-    paddingTop: "20px",
-    paddingBottom: "40px",
-    display: "flex",
-    justifyContent: "space-between",
-    width: "100%",
-    maxWidth: 900,
-    flexDirection: {
-      default: "row",
-      "@media (max-width: 400px)": "column",
-    },
-    fontSize: "16px",
-  },
-  footerText: {
-    color: "#666",
-  },
-  copyright: {
-    color: "#888",
-    marginRight: 14,
-  },
-  socialLinks: {
-    display: "flex",
-    justifyContent: "flex-end",
-    gap: "18px",
-  },
-  socialLink: {
-    textDecoration: "none",
-    ":hover": {
-      textDecoration: "underline",
-    },
-  },
-  logos: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexWrap: "wrap",
-    overflow: "hidden",
-    gap: 16,
-  },
-
-  logo: {
-    scale: 1.2,
-    transform: {
-      default: "scale(0.7)",
-      "@media (max-width: 400px)": "scale(0.6)",
-    },
-    opacity: {
-      default: 0.6,
-      ":hover": 1,
-    },
-    marginLeft: -2,
-    filter: {
-      default: "grayscale(95%) contrast(1.1)",
-      ":hover": "grayscale(0%) contrast(1)",
-    },
-
-    transition: "opacity 120ms, filter 120ms",
-  },
-  image: {
-    width: "auto",
-    borderRadius: 8,
-  },
-});
+import { Menu, Footer } from "~/navigation";
+import "~/landing.css";
 
 export const meta: MetaFunction = () => {
   return [
@@ -292,277 +14,208 @@ export const meta: MetaFunction = () => {
   ];
 };
 
-export default function Index() {
+function Install() {
   const [brewing, setBrewing] = useState(false);
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
   return (
-    <div {...stylex.props(styles.container2)}>
-      <Menu />
-      <div {...stylex.props(styles.container)}>
-        <header {...stylex.props(styles.header)}>
-          <h1 {...stylex.props(styles.heading)}>
-            Local time of your friends, teammates or family in menubar
-          </h1>
+    <div className="install">
+      {downloading ? (
+        <p className="sharing">
+          <a
+            href="https://twitter.com/intent/tweet?text=I%20love%20this%20time%20zone%20app:%20there.pm%20by%20@dena_sohrabi%20@morajabi"
+            className="download tweet"
+          >
+            <span style={{ marginRight: 8 }}>𝕏</span> Tweet There 🫡
+          </a>
+          <a href="https://assets-cdn.there.pm/there/There.zip" download>
+            Download
+          </a>{" "}
+          is starting!
+        </p>
+      ) : (
+        <a
+          href="https://assets-cdn.there.pm/there/There.zip"
+          download
+          target="_self"
+          className="download"
+          onClick={() => {
+            setDownloading(true);
+          }}
+        >
+          <img src="/icons/apple.svg" alt="" width="21" height="21" />
+          Download for macOS
+        </a>
+      )}
 
-          {downloading ? (
-            <p {...stylex.props(styles.underDownload2)}>
-              <a
-                href="https://twitter.com/intent/tweet?text=I%20love%20this%20time%20zone%20app:%20there.pm%20by%20@dena_sohrabi%20@morajabi"
-                {...stylex.props(styles.tweet)}
-              >
-                <span style={{ marginRight: 8 }}>𝕏</span> Tweet There 🫡
-              </a>
-              <a href="https://assets-cdn.there.pm/there/There.zip" download>
-                Download
-              </a>{" "}
-              is starting!
-            </p>
-          ) : (
-            <a
-              href="https://assets-cdn.there.pm/there/There.zip"
-              download
-              target="_self"
-              {...stylex.props(styles.button)}
-              onClick={(e) => {
-                setDownloading(true);
-              }}
-            >
-              Download for macOS
-            </a>
-          )}
+      {brewing ? (
+        <p className="requirements command">
+          <code>brew install --cask there</code>
 
-          {brewing ? (
-            <p {...stylex.props(styles.underDownload, styles.brewing)}>
-              <code>brew install --cask there</code>
-
-              <button
-                {...stylex.props(styles.copyBtn)}
-                onClick={() => {
-                  navigator.clipboard.writeText("brew install --cask there");
+          <button
+            className="copy"
+            aria-label="Copy Homebrew command"
+            onClick={() => {
+              if (!navigator.clipboard) return;
+              navigator.clipboard
+                .writeText("brew install --cask there")
+                .then(() => {
                   setCopied(true);
                   setTimeout(() => setCopied(false), 1000);
-                }}
+                })
+                .catch(() => setCopied(false));
+            }}
+          >
+            {copied ? (
+              "✔️"
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                {copied ? (
-                  "✔️"
-                ) : (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect
-                      x="9"
-                      y="9"
-                      width="13"
-                      height="13"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                )}
-              </button>
-            </p>
-          ) : (
-            <p {...stylex.props(styles.underDownload)}>
-              <span>macOS 13+ | 4.8 MB |</span>
-              <button
-                {...stylex.props(styles.linkButton)}
-                onClick={() => setBrewing((b) => !b)}
-              >
-                Install via homebrew
-              </button>
-            </p>
-          )}
-        </header>
-      </div>
-      <img
-        src="/app.jpg"
-        srcSet="/app@2x.jpg 2x"
-        width="784px"
-        height="522px"
-        alt="Screenshot of There app with a few entries"
-        {...stylex.props(styles.image)}
-      />
-
-      <div {...stylex.props(styles.container)}>
-        <section {...stylex.props(styles.trustedSection)}>
-          <p {...stylex.props(styles.trustedText)}>
-            Used by +17,000 people including people from companies like:
-          </p>
-          <div {...stylex.props(styles.logos)}>
-            <img
-              src="/icons/apple.svg"
-              width={38}
-              alt="Apple logo"
-              {...stylex.props(styles.logo)}
-            />
-
-            <img
-              src="/icons/shopify.svg"
-              alt="Shopify logo"
-              {...stylex.props(styles.logo)}
-            />
-            <img
-              src="/icons/ibm.svg"
-              alt="IBM logo"
-              {...stylex.props(styles.logo)}
-            />
-            <img
-              src="/icons/zapier.svg"
-              alt="Zapier logo"
-              {...stylex.props(styles.logo)}
-            />
-            <img
-              src="/icons/amazon.svg"
-              alt="Amazon logo"
-              {...stylex.props(styles.logo)}
-              style={{ marginBottom: -4 }}
-            />
-            <img
-              src="/icons/atlassian.svg"
-              alt="Atlassian logo"
-              {...stylex.props(styles.logo)}
-            />
-            <img
-              src="/icons/dribbble.svg"
-              alt="Dribbble logo"
-              {...stylex.props(styles.logo)}
-            />
-            <img
-              src="/icons/loom.svg"
-              alt="Loom logo"
-              width={42}
-              {...stylex.props(styles.logo)}
-            />
-
-            <img
-              src="/icons/zoom.svg"
-              width={80}
-              alt="Zoom logo"
-              {...stylex.props(styles.logo)}
-            />
-          </div>
-        </section>
-
-        <section {...stylex.props(styles.cardsSection)}>
-          <div {...stylex.props(styles.card)}>
-            <div {...stylex.props(styles.cardIcon)}>🌍</div>
-            <h3 {...stylex.props(styles.cardTitle)}>Easy to use</h3>
-            <p {...stylex.props(styles.cardDescription)}>
-              Add time zones by city, country, abbrs like PST, or UTC offsets
-            </p>
-          </div>
-          <div {...stylex.props(styles.card)}>
-            <div {...stylex.props(styles.cardIcon)}>👥</div>
-            <h3 {...stylex.props(styles.cardTitle)}>People, not time zones</h3>
-            <p {...stylex.props(styles.cardDescription)}>
-              Set their name and photo by entering their X or Telegram handle.
-              Or pick a photo locally.
-            </p>
-          </div>
-
-          <div {...stylex.props(styles.card)}>
-            <div {...stylex.props(styles.cardIcon)}>🔒</div>
-            <h3 {...stylex.props(styles.cardTitle)}>Local and private</h3>
-            <p {...stylex.props(styles.cardDescription)}>
-              No sign up required. All information kept on your device.
-            </p>
-          </div>
-          <div {...stylex.props(styles.card)}>
-            <div {...stylex.props(styles.cardIcon)}>🪶</div>
-            <h3 {...stylex.props(styles.cardTitle)}>Lightweight</h3>
-            <p {...stylex.props(styles.cardDescription)}>
-              Native, ultra low resource usage, keep it running all the time.
-            </p>
-          </div>
-        </section>
-
-        <Footer />
-      </div>
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            )}
+          </button>
+        </p>
+      ) : (
+        <p className="requirements">
+          <span>macOS 13+ | 4.8 MB |</span>
+          <button className="homebrew" onClick={() => setBrewing((b) => !b)}>
+            Install via homebrew
+          </button>
+        </p>
+      )}
     </div>
   );
 }
 
-export const Footer = () => {
+function Sky() {
   return (
-    <footer {...stylex.props(styles.footer)}>
-      <p {...stylex.props(styles.footerText)}>
-        <span {...stylex.props(styles.copyright)}>
-          ©️ {new Date().getFullYear()} There
-        </span>{" "}
-        Made by{" "}
-        <a href="https://x.com/dena_sohrabi" target="_blank" rel="noreferrer">
-          Dena Sohrabi
-        </a>{" "}
-        and{" "}
-        <a href="https://x.com/morajabi" target="_blank" rel="noreferrer">
-          Mo Rajabi
-        </a>
-      </p>
-      <div {...stylex.props(styles.socialLinks)}>
-        <a href="https://v1.there.pm" {...stylex.props(styles.socialLink)}>
-          V1
-        </a>
-        <a href="mailto:hey@there.pm" {...stylex.props(styles.socialLink)}>
-          hey@there.pm
-        </a>
-        <a
-          href="https://x.com/ThereHQ"
-          target="_blank"
-          rel="noopener noreferrer"
-          {...stylex.props(styles.socialLink)}
-        >
-          Follow on X
-        </a>
-
-        <a
-          href="https://github.com/dena-sohrabi/There"
-          target="_blank"
-          rel="noopener noreferrer"
-          {...stylex.props(styles.socialLink)}
-        >
-          GitHub
-        </a>
-        <a
-          href="/donate"
-          target="_blank"
-          rel="noopener noreferrer"
-          {...stylex.props(styles.socialLink)}
-        >
-          Donate <span style={{ fontSize: 12 }}>❤️</span>
-        </a>
+    <div className="sky" aria-hidden="true">
+      <svg className="orbits" viewBox="0 0 1440 730" fill="none">
+        <path d="M-60 395C117 683 460 410 325 243S-30 356 48 527Q120 675 447 695" />
+        <path d="M1510 179C1383 91 1177 141 1110 266C990 490 1380 640 1510 445" />
+      </svg>
+      <div className="day">
+        <img className="sun" src="/sky/sun.webp" alt="" />
+        <img className="sun-cloud" src="/sky/cloud0.webp" alt="" />
       </div>
-    </footer>
-  );
-};
-
-export const Menu = () => {
-  return (
-    <div {...stylex.props(styles.menu)}>
-      <img src="/icons/Icon.png" width={80} alt="thereLogo" />
-      <div style={{ display: "flex", gap: 18, alignItems: "center" }}>
-        <a {...stylex.props(styles.menuItem)} href="https://x.com/ThereHQ">
-          Follow on X (Twitter)
-        </a>
-
-        <a href="https://github.com/dena-sohrabi/There">
-          <img
-            src="/icons/github-mark.svg"
-            alt="github logo"
-            {...stylex.props(styles.menuLogoItem)}
-          />
-        </a>
+      <div className="night">
+        <img className="moon" src="/sky/moon.webp" alt="" />
+        <img className="moon-cloud" src="/sky/cloud1.webp" alt="" />
+        <img className="star star-one" src="/sky/star.webp" alt="" />
+        <img className="star star-two" src="/sky/star.webp" alt="" />
       </div>
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
     </div>
   );
-};
+}
+
+const companies = [
+  "Apple",
+  "Shopify",
+  "IBM",
+  "Zapier",
+  "Amazon",
+  "Atlassian",
+  "Dribbble",
+  "Loom",
+  "Zoom",
+];
+
+const features = [
+  [
+    "🌍",
+    "Easy to use",
+    "Add time zones by city, country, abbrs like PST, or UTC offsets",
+  ],
+  [
+    "👥",
+    "People, not time zones",
+    "Set their name and photo by entering their X or Telegram handle. Or pick a photo locally.",
+  ],
+  [
+    "🔒",
+    "Local and private",
+    "No sign up required. All information kept on your device.",
+  ],
+  [
+    "🪶",
+    "Lightweight",
+    "Native, ultra low resource usage, keep it running all the time.",
+  ],
+];
+
+export default function Index() {
+  return (
+    <div className="home">
+      <main>
+        <div className="hero">
+          <Menu />
+          <Sky />
+          <header className="intro">
+            <h1>
+              Local time of your
+              <br /> friends, teammates
+              <br /> or family <em>in menubar</em>
+            </h1>
+            <Install />
+          </header>
+          <div className="world">
+            <img className="earth" src="/sky/globe.webp" alt="" />
+            <img className="west" src="/sky/cloud1.webp" alt="" />
+            <img className="east" src="/sky/cloud0.webp" alt="" />
+            <div className="preview">
+              <img
+                src="/app@2x.jpg"
+                width="784"
+                height="522"
+                alt="Screenshot of There app with a few entries"
+              />
+            </div>
+          </div>
+        </div>
+        <section className="community">
+          <h2>
+            Used by <strong>+17,000 people</strong> including people from
+            companies like:
+          </h2>
+          <div>
+            {companies.map((name) => (
+              <img
+                key={name}
+                src={`/icons/${name.toLowerCase()}.svg`}
+                alt={name + " logo"}
+              />
+            ))}
+          </div>
+        </section>
+        <section className="features" aria-label="Features">
+          {features.map(([icon, title, copy]) => (
+            <article key={title}>
+              <span>{icon}</span>
+              <h2>{title}</h2>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}

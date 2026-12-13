@@ -1,3 +1,493 @@
-html {
-  background: #f2f2f2, linear-gradient(180deg, #f2f2f2 0%, #fff 100%);
+@font-face {
+  font-family: RMNeue;
+  src: url("/fonts/RMNeue-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.home {
+  font: 400 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    sans-serif;
+  color: #142646;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+      ellipse 58% 71% at 50% 40%,
+      #fff 0%,
+      #f5faff77 65%,
+      transparent
+    ),
+    linear-gradient(#edf6ff, #d3eaff 65%, #b1daff);
+}
+.intro {
+  position: relative;
+  text-align: center;
+  margin: 36px auto 0;
+}
+.intro h1 {
+  font: 700 clamp(44px, 4.7vw, 71px) / 1.05 RMNeue, "Helvetica Neue", sans-serif;
+  letter-spacing: -0.043em;
+  color: #112344;
+}
+.intro em {
+  font: italic 1.13em/0.8 Georgia, "Times New Roman", serif;
+  color: #087ff6;
+  letter-spacing: -0.065em;
+}
+.install {
+  margin-top: 38px;
+}
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 99px;
+  background: linear-gradient(#279aff, #0376ed);
+  box-shadow: inset 0 1px 2px #ffffff73, inset 0 0 0 1px #006fe960,
+    0 3px 6px #006de826, 0 10px 26px #006eff20;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: white;
+  transition: transform 0.2s, filter 0.2s;
+}
+.download img {
+  filter: brightness(0) invert(1);
+  margin-top: -3px;
+}
+.download:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.25);
+}
+.download:active {
+  transform: scale(0.98);
+}
+.sharing {
+  font-size: 14px;
+}
+.sharing a:nth-child(2) {
+  color: #0163c3;
+}
+.tweet {
+  width: fit-content;
+  display: flex;
+  margin: auto auto 12px;
+  background: #112344;
+}
+.requirements {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 14px auto 0;
+  font-size: 14px;
+  color: #536a84;
+}
+.homebrew:hover {
+  color: #0163c3;
+  text-decoration: underline;
+}
+.command {
+  width: fit-content;
+  gap: 14px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: white;
+  box-shadow: 0 2px 12px #22648a1c;
+}
+.command code {
+  user-select: all;
+}
+.copy {
+  color: #0366cd;
+  width: 21px;
+}
+/* The illustration is positioned on a shared artboard around the headline. */
+.sky {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(100%, 1500px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+}
+.sky img,
+.sky div,
+.world > img,
+.sky i {
+  position: absolute;
+}
+.orbits {
+  width: 100%;
+  stroke: #75b0ec;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 5 9;
+  opacity: 0.48;
+}
+.day {
+  left: 7%;
+  top: 24%;
+  width: 20%;
+}
+.night {
+  right: 7.5%;
+  top: 27%;
+  width: 18%;
+}
+.day,
+.night {
+  aspect-ratio: 1;
+}
+.sky .sun,
+.sky .moon {
+  width: 100%;
+  animation: float 7s ease-in-out infinite;
+}
+.sky .moon {
+  animation-delay: -3s;
+}
+.sun-cloud {
+  width: 74%;
+  bottom: -3%;
+  left: -9%;
+}
+.moon-cloud {
+  width: 85%;
+  right: -21%;
+  bottom: -8%;
+}
+.star-one {
+  width: 23%;
+  top: 23%;
+  right: 12%;
+}
+.star-two {
+  width: 13%;
+  top: 5%;
+  right: 3%;
+  transform: rotate(32deg);
+}
+.sky i {
+  width: 1.65%;
+  aspect-ratio: 0.85;
+  background: #ffb637;
+  clip-path: polygon(
+    50% 0,
+    62% 32%,
+    72% 42%,
+    100% 50%,
+    72% 58%,
+    62% 68%,
+    50% 100%,
+    38% 68%,
+    28% 58%,
+    0 50%,
+    28% 42%,
+    38% 32%
+  );
+}
+.sky i:nth-of-type(1) {
+  left: 26.5%;
+  top: 16%;
+}
+.sky i:nth-of-type(2) {
+  left: 30%;
+  top: 56%;
+  background: #7abaff;
+  width: 1.2%;
+}
+.sky i:nth-of-type(3) {
+  left: 20%;
+  top: 73%;
+}
+.sky i:nth-of-type(4) {
+  right: 27%;
+  top: 28%;
+  background: #ad9df4;
+}
+.sky i:nth-of-type(5) {
+  right: 26%;
+  top: 66%;
+  width: 2.2%;
+}
+.sky i:nth-of-type(6) {
+  right: 14%;
+  top: 77%;
+  background: #71b6ff;
+  width: 1.05%;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-4%) rotate(3deg);
+  }
+}
+.world {
+  position: relative;
+  margin-top: 54px;
+  padding-bottom: 65px;
+}
+.world > img {
+  pointer-events: none;
+  z-index: -1;
+}
+.world .earth {
+  width: min(76vw, 980px);
+  max-width: none;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -4px;
+  transition: transform 1.6s ease-in-out;
+}
+.west {
+  width: min(31vw, 460px);
+  right: 67%;
+  top: 52%;
+}
+.east {
+  width: min(32vw, 470px);
+  left: 69%;
+  top: 35%;
+}
+/* Frame the menu bar and popover from the original 784 × 522 screenshot. */
+.preview {
+  position: relative;
+  margin: auto;
+  width: min(320px, 78%);
+  aspect-ratio: 320 / 375;
+  filter: drop-shadow(0 16px 23px #142d5d30) drop-shadow(0 2px 5px #142d5d33);
+}
+.preview img {
+  position: absolute;
+  width: 245%;
+  max-width: none;
+  left: -71.25%;
+  filter: grayscale(0.1) brightness(1.025);
+  clip-path: inset(5% 30.1% 28.2% 29.1% round 10px);
+}
+.preview::before {
+  content: "";
+  position: absolute;
+  width: min(94vw, 580px);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 95%;
+  aspect-ratio: 580 / 24;
+  border-radius: 8px;
+  background: url("/app@2x.jpg") right top / 135.17% auto no-repeat;
+  filter: grayscale(1) brightness(1.08);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .world:hover .earth {
+    transform: translateX(-50%) rotate(8deg);
+  }
+}
+.community,
+.features {
+  width: min(1060px, 88%);
+  margin: auto;
+}
+.community {
+  padding: 78px 0;
+  text-align: center;
+  color: #506178;
+}
+.community strong {
+  color: #162746;
+  font-weight: 600;
+}
+.community div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 30px;
+}
+.community img {
+  height: 30px;
+  max-width: 114px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.community img[alt="Zoom logo"] {
+  transform: scale(2.25);
+  margin: 0 19px;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 42px;
+  padding: 42px 0 96px;
+}
+.features span {
+  font-size: 38px;
+}
+.features h2 {
+  font-size: 20px;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  margin: 18px 0 6px;
+}
+.features p {
+  font-size: 16px;
+  color: #506178;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky img {
+    animation: none;
+  }
+  .download {
+    transition: none;
+  }
+}
+@media (max-width: 1060px) {
+  .intro {
+    margin-top: 20px;
+  }
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sky {
+    top: 36px;
+  }
+  .world .earth {
+    width: 860px;
+  }
+  .east {
+    left: 73%;
+  }
+  .west {
+    right: 73%;
+  }
+}
+@media (max-width: 900px) {
+  .intro h1 {
+    font-size: 5.2vw;
+  }
+
+  .day {
+    left: 3%;
+  }
+  .night {
+    right: 4%;
+  }
+  .sky {
+    top: 60px;
+  }
+  .sky i:nth-of-type(2),
+  .sky i:nth-of-type(4) {
+    display: none;
+  }
+  .world {
+    margin-top: 42px;
+    padding-bottom: 44px;
+  }
+}
+@media (max-width: 680px) {
+  .sky {
+    width: min(100%, 460px);
+    top: 54px;
+  }
+  .orbits {
+    transform: scale(1.25);
+  }
+  .day {
+    top: 15%;
+    width: 27%;
+    left: 11%;
+  }
+  .night {
+    top: 16%;
+    width: 24%;
+    right: 13%;
+  }
+  .sky i {
+    width: 3.3%;
+  }
+  .sky i:nth-of-type(1) {
+    left: 45%;
+    top: 22%;
+  }
+  .sky i:nth-of-type(3) {
+    left: 53%;
+    top: 52%;
+    width: 2%;
+    background: #8fbff8;
+  }
+  .sky i:nth-of-type(5),
+  .sky i:nth-of-type(6) {
+    display: none;
+  }
+  .intro {
+    margin-top: min(37vw, 168px);
+  }
+  .intro h1 {
+    font-size: min(9.05vw, 52px);
+    line-height: 1.06;
+  }
+  .download {
+    font-size: 17px;
+    padding: 14px 23px;
+  }
+  .requirements {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  .command {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .world .earth {
+    width: 570px;
+    top: -8px;
+  }
+  .west,
+  .east {
+    width: 220px;
+  }
+  .community {
+    padding: 52px 0;
+  }
+  .community div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px 12px;
+    justify-items: center;
+  }
+  .community img[alt="Zoom logo"] {
+    transform: scale(2);
+    margin: 0;
+  }
+  .community img {
+    max-width: 80px;
+    height: 24px;
+  }
+  .features {
+    grid-template-columns: 1fr;
+    padding: 16px 0 56px;
+    gap: 32px;
+  }
+  .features article {
+    display: grid;
+    grid-template-columns: 54px auto;
+    column-gap: 16px;
+  }
+  .features span {
+    grid-row: span 2;
+  }
+  .features h2 {
+    margin-top: 0;
+  }
+}
+@media (max-width: 560px) {
+  .install {
+    margin-top: 26px;
+  }
 }
