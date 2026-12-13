@@ -126,6 +126,61 @@ function Sky() {
   );
 }
 
+function ClockPreview() {
+  const inset = 6;
+  const rowHeight = 60;
+  const rows = [35, 92, 149, 206, 263].map((sourceY, index) => ({
+    sourceY,
+    center: inset + (index + 0.5) * rowHeight,
+  }));
+
+  return (
+    <div className="preview-panel" role="img" aria-label="Screenshot of There app with a few entries">
+      {/* Keep the glass, highlight and photo backings on the same grid. */}
+      <svg viewBox="0 0 320 350" fill="white" aria-hidden="true">
+        <rect x={inset} y={inset} width="308" height={rowHeight} rx="17" opacity=".4" />
+        {rows.map(({ center }) => (
+          <g key={center}>
+            <circle cx="36" cy={center} r="22" />
+            <circle cx="54" cy={center + 11} r="8" />
+          </g>
+        ))}
+        <rect x={inset} y="314" width="44" height="30" rx="15" opacity=".65" />
+        <circle cx="299" cy="329" r="15" opacity=".55" />
+      </svg>
+      {/* Reuse the native screenshot at its original scale, moving only the crops. */}
+      <svg className="preview-content" viewBox="0 0 320 350" aria-hidden="true">
+        <defs>
+          <image
+            id="clock-list"
+            href="/app@2x.jpg"
+            x="-229"
+            y="-26"
+            width="784"
+            height="522"
+          />
+          {/* Exclude the pointer that straddles the first two rows. */}
+          <clipPath id="clock-row">
+            <rect x="10" y="-24" width="56" height="48" />
+            <rect x="66" y="-17" width="244" height="34" />
+          </clipPath>
+        </defs>
+        {rows.map(({ center, sourceY }) => (
+          <g key={center} transform={`translate(0 ${center})`} clipPath="url(#clock-row)">
+            <use href="#clock-list" y={-sourceY} />
+          </g>
+        ))}
+        <svg x={inset} y="314" width="44" height="30" viewBox="6 313 44 30">
+          <use href="#clock-list" />
+        </svg>
+        <svg x="284" y="314" width="30" height="30" viewBox="281 313 30 30">
+          <use href="#clock-list" />
+        </svg>
+      </svg>
+    </div>
+  );
+}
+
 const companies = [
   "Apple",
   "Shopify",
@@ -184,26 +239,7 @@ export default function Index() {
               <div className="preview-bar" aria-hidden="true">
                 <img src="/icons/there-menu.png" width="20" height="20" alt="" />
               </div>
-              <div className="preview-panel">
-                {/* Match the screenshot crop so glass never tints the photos. */}
-                <svg viewBox="0 0 320 350" fill="white" aria-hidden="true">
-                  <rect x="6" y="6" width="308" height="57" rx="17" opacity=".4" />
-                  {[35, 92, 149, 206, 263].map((y) => (
-                    <g key={y}>
-                      <circle cx="36" cy={y} r="22" />
-                      <circle cx="54" cy={y + 11} r="8" />
-                    </g>
-                  ))}
-                  <rect x="7" y="313" width="42" height="29" rx="14" opacity=".65" />
-                  <circle cx="296" cy="328" r="14" opacity=".55" />
-                </svg>
-                <img
-                  src="/app@2x.jpg"
-                  width="784"
-                  height="522"
-                  alt="Screenshot of There app with a few entries"
-                />
-              </div>
+              <ClockPreview />
             </div>
           </div>
         </div>
